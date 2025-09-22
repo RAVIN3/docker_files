@@ -1,0 +1,17 @@
+---
+services:
+  mydb: 
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: ravin123
+      POSTGRES_USER: myuser
+      POSTGRES_DB: mydb
+  myadminer:
+    image: adminer
+    ports:
+      - 9090:8080
+    links:
+      - mydb:postgres
+
+
+...
